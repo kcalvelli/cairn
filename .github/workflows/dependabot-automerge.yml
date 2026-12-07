@@ -3,8 +3,13 @@ name: Dependabot auto-merge
 # Dependabot opens its own PRs, so the create-pull-request auto-merge step in
 # the other updaters never runs for them. This flips on auto-merge for every
 # Dependabot PR; branch protection still holds the gate — nothing lands red.
+#
+# Plain pull_request, not pull_request_target: GitHub's documented pattern,
+# and the _target flavor started face-planting with startup_failure on every
+# non-Dependabot PR as of 2026-12-03. Dependabot gets the write token below
+# on pull_request anyway, so _target was buying nothing but risk.
 
-on: pull_request_target
+on: pull_request
 
 permissions:
   contents: write
@@ -12,7 +17,7 @@ permissions:
 
 jobs:
   automerge:
-    if: github.actor == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Enable auto-merge
