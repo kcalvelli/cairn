@@ -57,7 +57,6 @@ in
     # DMS system-level (no greeter — live ISO auto-logins directly)
     programs.dank-material-shell = {
       enable = true;
-      quickshell.package = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default;
     };
     # Live ISO auto-logins directly; keep the greeter off.
     programs.dms-greeter.enable = lib.mkForce false;
@@ -152,7 +151,6 @@ in
 
       programs.dank-material-shell = {
         enable = true;
-        quickshell.package = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default;
         systemd.enable = false;
         niri = {
           enableKeybinds = true;
