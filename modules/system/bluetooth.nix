@@ -21,7 +21,6 @@ in
     hardware.bluetooth = {
       enable = true;
       powerOnBoot = cfg.powerOnBoot;
-      settings.General.Disable = "Headset";
     };
 
     services.pipewire.wireplumber.extraConfig."10-disable-bluez-seat-monitoring" =
