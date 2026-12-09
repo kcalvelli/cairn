@@ -88,7 +88,6 @@ in
           "github"
           "mcp-dav"
           "cairn-mail"
-          "brave-search"
         ];
 
       # MCP Server Definitions
@@ -158,26 +157,6 @@ in
           url = mcpEndpoint;
         };
 
-        # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        # SEARCH SERVERS (Require API keys)
-        # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-        brave-search = {
-          enable = true;
-          command = "${pkgs.nodejs}/bin/npx";
-          args = [
-            "-y"
-            "@modelcontextprotocol/server-brave-search"
-          ];
-          passwordCommand = {
-            BRAVE_API_KEY = [
-              "${pkgs.bash}/bin/bash"
-              "-c"
-              # Check NixOS agenix path first, then home-manager agenix, then env var
-              "${pkgs.coreutils}/bin/cat /run/agenix/brave-api-key 2>/dev/null || ${pkgs.coreutils}/bin/cat /run/user/$(${pkgs.coreutils}/bin/id -u)/agenix/brave-api-key 2>/dev/null | ${pkgs.coreutils}/bin/tr -d '\\n' || echo \${BRAVE_API_KEY}"
-            ];
-          };
-        };
       };
     };
 

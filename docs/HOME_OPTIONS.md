@@ -195,7 +195,7 @@ Complete example showing all home-manager options:
 
   # Secrets (if you have API keys)
   cairn.secrets.enable = true;
-  age.secrets.brave-api-key.file = ./secrets/brave-api-key.age;
+  age.secrets.my-api-key.file = ./secrets/my-api-key.age;
 }
 ```
 

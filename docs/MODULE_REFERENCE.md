@@ -394,9 +394,6 @@ Model Context Protocol servers provide enhanced context to AI assistants:
 **AI Enhancement:**
 - `context7` - Documentation retrieval
 
-**Search (requires API key):**
-- `brave-search` - Web search via Brave API
-
 **Routing:** `services.ai.mcp.gatewayUrl` is the single source of truth for the gateway base URL. Server-role hosts (`services.ai.local.role = "server"` or no local LLM) default to `http://127.0.0.1:<port>`; client-role hosts default to `https://cairn-mcp-gateway.<tailnet>.ts.net`. Both home-manager (`mcp_servers.json`) and the user environment (`MCP_GATEWAY_URL`) read this value.
 
 **Configuration:** MCP servers are automatically configured for Claude Code. API keys can be stored securely using the `secrets` module.
@@ -440,7 +437,7 @@ For per-user `services.cairn-companion.*` options (persona definition, channel/s
 **When to use:** When you have API keys, passwords, or other sensitive data
 
 **Common uses:**
-- API keys for AI services (Brave Search)
+- API keys for AI services
 - Tailscale authentication keys
 - SSH keys and certificates
 - Database passwords

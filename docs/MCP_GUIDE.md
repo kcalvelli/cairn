@@ -21,7 +21,6 @@ Complete guide to using MCP servers in Cairn for enhanced AI capabilities with C
 Model Context Protocol (MCP) is a standard protocol that allows AI models to access external tools and data sources. Cairn provides a declarative, pre-configured MCP setup that enables Claude Code and other AI assistants to:
 
 - Access your filesystem, git repositories, and systemd logs
-- Search the web with Brave Search
 - Query documentation with Context7
 - Access email and calendar/contacts via PIM tools
 - Enhance reasoning with sequential-thinking
@@ -182,7 +181,6 @@ When `services.ai.enable = true`, these MCP servers are automatically configured
 | **context7** | Library documentation | None | Ready |
 | **cairn-mail** | AI-powered email | PIM module | Ready |
 | **mcp-dav** | Calendar and contacts | PIM module | Ready |
-| **brave-search** | Web search | API key | Requires key |
 
 ### Server Details
 
@@ -200,12 +198,6 @@ When `services.ai.enable = true`, these MCP servers are automatically configured
 #### AI Enhancement (No Setup)
 
 - **context7**: Query official documentation for any library
-
-#### Search (Requires API Key)
-
-- **brave-search**: Web search via Brave Search API
-  - Get key: https://brave.com/search/api/
-  - Configure via agenix secret or `$BRAVE_API_KEY` env var
 
 ## Configuration Guide
 
@@ -370,7 +362,7 @@ cairn uses environment variables for MCP API keys:
 # In your NixOS configuration
 {
   environment.sessionVariables = {
-    BRAVE_API_KEY = "your-api-key-here";
+    EXAMPLE_API_KEY = "your-api-key-here";
     GITHUB_TOKEN = "ghp_your_token";  # Optional, gh CLI handles this
   };
 }
@@ -397,20 +389,16 @@ For sensitive keys in production:
 2. **Load via script**:
    ```nix
    environment.sessionVariables = {
-     BRAVE_API_KEY = "$(cat /run/secrets/brave-api-key)";
+     EXAMPLE_API_KEY = "$(cat /run/secrets/example-api-key)";
    };
    ```
 
 3. **Use password managers**:
    ```bash
-   export BRAVE_API_KEY=$(pass show brave-api-key)
+   export EXAMPLE_API_KEY=$(pass show example-api-key)
    ```
 
 ### Required API Keys
-
-- **Brave Search**: Get from https://brave.com/search/api/
-  - Free tier: 2,000 queries/month
-  - Set `BRAVE_API_KEY` environment variable
 
 - **GitHub**: Use gh CLI authentication (recommended)
   ```bash
@@ -419,16 +407,6 @@ For sensitive keys in production:
   - Alternatively, set `GITHUB_TOKEN`
 
 ## Troubleshooting
-
-### Issue: brave-search server fails
-
-**Symptoms**: Server not appearing or failing to execute
-
-**Solutions**:
-1. Verify API key is configured via agenix or `$BRAVE_API_KEY`
-2. Check that you rebuilt system: `sudo nixos-rebuild switch`
-3. Log out and log back in to load new environment variables
-4. Restart Claude Code
 
 ### Issue: github server unavailable
 

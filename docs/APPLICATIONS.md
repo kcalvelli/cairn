@@ -382,9 +382,6 @@ Model Context Protocol servers for enhanced AI context:
 **AI Enhancement:**
 - `context7` - Documentation retrieval for popular libraries
 
-**Search (requires API key):**
-- `brave-search` - Web search via Brave API (set `BRAVE_API_KEY` via agenix or session env)
-
 **Routing**: server-role hosts hit the local gateway at `http://127.0.0.1:<port>`; client-role hosts hit `https://cairn-mcp-gateway.<tailnet>.ts.net`. Override `services.ai.mcp.gatewayUrl` if you have a non-standard deployment.
 
 **See:** [SECRETS_MODULE.md](SECRETS_MODULE.md) for configuring API keys, and [MCP_GUIDE.md](MCP_GUIDE.md) for the full server catalog.

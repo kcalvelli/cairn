@@ -17,9 +17,8 @@ let
   # INTERNAL config — and hands it to claude, which then spawns every server
   # as its own stdio child minus the secrets (passwordCommand is a gateway
   # extension claude ignores). github and home-assistant die on missing
-  # tokens, brave-search dies on a missing node, and the voice assistant
-  # cheerfully tells you the gateway is down while the gateway sits there
-  # healthy.
+  # tokens, and the voice assistant cheerfully tells you the gateway is
+  # down while the gateway sits there healthy.
   #
   # The entry name is load-bearing: companion-core builds its anonymous
   # deny list as mcp__cairn-mcp-gateway__<server>__<tool>.

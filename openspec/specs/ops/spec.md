@@ -34,7 +34,7 @@ Defines the procedures for system installation, automated validation, continuous
 - **Lock Scope**: Cairn's own `flake.lock` feeds only its CI, examples, and devshells — it is NOT the fleet's lock. Downstream hosts pin cairn in their own config and get final validation on `nixos-rebuild`.
 - **Secrets Management**:
     - `agenix`: System-level secrets (SSH keys, config files).
-    - Session Variables: AI API keys (Brave, GitHub).
+    - Session Variables: AI API keys (GitHub).
 - **Implementation**: `lib/default.nix`, `modules/secrets/`
 
 ## Requirements

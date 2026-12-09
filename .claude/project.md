@@ -477,37 +477,10 @@ MCP configuration is owned by the **mcp-gateway** external repository (`github.c
 1. **Core Tools** (no setup required): time, github†, journal
 2. **PIM Integration** (requires PIM module): cairn-mail, mcp-dav
 3. **AI Enhancement** (no setup required): context7
-4. **Search** (requires API key): brave-search
+
+Web search is not an MCP server: Claude's built-in `WebSearch` covers it.
 
 **†** github requires `gh auth login` first
-
-### Configuring API Key for Brave Search
-
-The brave-search MCP server requires a Brave Search API key. Configure it in your downstream config using agenix:
-
-**1. Create encrypted secret file** (in your config repo, e.g., `~/.config/nixos_config`):
-```bash
-# Create secrets directory
-mkdir -p secrets
-
-# Encrypt your API key (requires your SSH key in age.identityPaths)
-echo "your-brave-api-key" | agenix -e secrets/brave-api-key.age
-```
-
-**2. Configure secret in your home-manager config**:
-```nix
-{
-  # Enable secrets
-  cairn.secrets.enable = true;
-
-  # Register API key secret
-  age.secrets.brave-api-key = {
-    file = ./secrets/brave-api-key.age;
-  };
-}
-```
-
-cairn will automatically use `passwordCommand` to securely load this secret. If the secret isn't configured, it falls back to the environment variable `$BRAVE_API_KEY`.
 
 ### Dynamic Tool Discovery
 

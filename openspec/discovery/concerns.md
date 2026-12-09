@@ -70,7 +70,7 @@ This document captures architectural patterns that span multiple modules and aff
 
 **Secret Types**:
 - **agenix-managed**: Service credentials (database passwords), SSH keys, TLS certificates (Tailscale)
-- **Environment variables**: MCP API keys (Brave Search API key)
+- **Environment variables**: MCP API keys
 - **Tool-managed**: GitHub tokens (via `gh auth login`), Google Drive OAuth (manual setup)
 
 **Evidence**: modules/secrets/, home/secrets/, flake.nix:27-30, home/ai/mcp.nix
@@ -89,7 +89,7 @@ age.secrets.database-password = {
 **MCP API keys (environment variables)**:
 ```nix
 environment.sessionVariables = {
-  BRAVE_API_KEY = "your-api-key";  # Warning: stored in world-readable Nix store
+  EXAMPLE_API_KEY = "your-api-key";  # Warning: stored in world-readable Nix store
 };
 ```
 

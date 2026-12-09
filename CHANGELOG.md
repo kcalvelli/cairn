@@ -15,6 +15,7 @@ and this project adheres to [Calendar Versioning](https://calver.org/) (YYYY-MM-
 
 ### Removed
 
+- **`brave-search` MCP server.** Claude's built-in `WebSearch` does the same job without a third-party API key to leak. Dropped from `home/ai/mcp.nix` (server definition and default `autoEnable`) and from every doc that told you to set up `BRAVE_API_KEY`. If you still want it, declare it yourself under `services.mcp-gateway.servers`. The Brave *browser* is untouched.
 - **`vesktop`** from `desktop.streaming.enable`. Listed Vesktop references scrubbed from `home/desktop/niri-keybinds.nix`, `modules/desktop/default.nix`, `docs/APPLICATIONS.md`, and `docs/THEMING.md`.
 
 ## [v2026.05.18] - 2026-05-18

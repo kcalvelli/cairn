@@ -53,7 +53,6 @@ mcp-gw github/search_repositories '{"query": "cairn"}'
 | **context7** | Library documentation | None |
 | **cairn-mail** | AI-powered email | PIM module |
 | **mcp-dav** | Calendar/contacts | PIM module |
-| **brave-search** | Web search | API key |
 
 ## Service Management
 
@@ -106,11 +105,6 @@ curl -s -X POST http://localhost:8085/api/tools/github/search_repositories \
 curl -s -X POST http://localhost:8085/api/tools/context7/query \
   -H "Content-Type: application/json" \
   -d '{"library": "nixpkgs", "query": "how to override package"}'
-
-# Web search
-curl -s -X POST http://localhost:8085/api/tools/brave-search/web_search \
-  -H "Content-Type: application/json" \
-  -d '{"query": "NixOS modules"}'
 ```
 
 ## Verification
