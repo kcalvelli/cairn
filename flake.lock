@@ -89,11 +89,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794947035,
-        "narHash": "sha256-Qg0LZZynffv742VwcRGA5dbZ/k81tZrlNxYjsB59Gsc=",
+        "lastModified": 1796836935,
+        "narHash": "sha256-YO/vvNDPzCOvt/s+VCFGdUWsdoSVkgnmGN9MZrppsSo=",
         "owner": "kcalvelli",
         "repo": "cairn-companion",
-        "rev": "fd54fc007b7c16133e3f4e1fc27d14c4e18d695c",
+        "rev": "427c128f058c4e2afba945b5945c7a8f58a96765",
         "type": "github"
       },
       "original": {
@@ -595,11 +595,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1779378042,
-        "narHash": "sha256-WK9R+RkpqzpVp7TfhU/ZhY4uLUL0HfpuZiu/LDCbzcs=",
+        "lastModified": 1796836935,
+        "narHash": "sha256-eTj1HTpGWOOfovmIARq+UJN8AsBX4C94krRFC1WL7R8=",
         "owner": "kcalvelli",
         "repo": "mcp-gateway",
-        "rev": "c0bbbbaebd2344b3abaa2801b55ef5c7c701165a",
+        "rev": "63cef86d8ed4d1444744f7ec31e9a7bc34c7d79e",
         "type": "github"
       },
       "original": {
