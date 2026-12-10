@@ -89,11 +89,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796910306,
-        "narHash": "sha256-Y1fFBcAnYFOVwwMBQKnvkaFaDx+8lbnhp9rUmeFJ7VU=",
+        "lastModified": 1796916127,
+        "narHash": "sha256-Aj4dVtbWEl6GQWYugB+x0cIZsJhsVPz6bM2FA2uXI98=",
         "owner": "kcalvelli",
         "repo": "cairn-companion",
-        "rev": "48b94804d941959635f0594776568b5f7ba85575",
+        "rev": "11bfa768c8b9c5e886028c47c4233b5894ac1d9c",
         "type": "github"
       },
       "original": {
